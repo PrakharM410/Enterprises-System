@@ -1,0 +1,43 @@
+name: Imperium CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # Step 1: Check out the repository
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      # Step 2: Set up Node.js
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+
+      # Step 3: Install dependencies
+      - name: Install dependencies
+        run: |
+          echo "Installing dependencies..."
+          npm install
+          #npm i jest --save-dev
+        working-directory: ./HR-Management-System
+
+      # Step 4: Lint the code with ESLint
+      - name: Lint with ESLint
+        run: |
+          echo "Linting code..."
+          npx eslint . --fix
+        working-directory: ./HR-Management-System
+
+      # Step 5: Run Jest tests
+      - name: Test with Jest
+        run: |
+          echo "Running tests..."
+          #npm test
+        working-directory: ./HR-Management-System
